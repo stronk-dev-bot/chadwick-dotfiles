@@ -27,6 +27,9 @@ This is a **persona pack**, not a hosted service.
    - Optional: create `memory/` for daily notes (`memory/YYYY-MM-DD.md`).
 5. Start OpenClaw and confirm the bot comes online in your chosen channel.
 
+## Hardening (recommended)
+Before exposing anything beyond localhost, read: `docs/SECURITY_HARDENING.md`.
+
 ### Path B — Let Chadwick guide the setup (recommended once it’s running)
 Once the bot is online somewhere (even with a minimal config), you can prompt it to finish configuration.
 

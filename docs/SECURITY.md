@@ -2,6 +2,8 @@
 
 This repo is meant to be safe to publish — **if you keep it that way**.
 
+For operational security hardening (firewall/proxy/elevated tools/memory), also read: `docs/SECURITY_HARDENING.md`.
+
 ## Never commit
 - `.env` files (tokens, keys)
 - real `clawdbot.json` (instance config often contains IDs, URLs, allowlists)
