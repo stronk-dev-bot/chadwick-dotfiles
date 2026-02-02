@@ -1,0 +1,23 @@
+# Secrets / instance-local config
+.env
+**/.env
+clawdbot.json
+**/clawdbot.json
+*.log
+
+# OpenClaw/Clawdbot local state
+# Keep memory private, but allow the public README in memory/.
+memory/**
+!memory/README.md
+MEMORY.md
+heartbeat-state.json
+
+# OS/Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Node / Python / misc
+node_modules/
+__pycache__/

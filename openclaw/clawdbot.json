@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.1.24-3",
+    "lastTouchedAt": "2026-01-29T19:50:36.138Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-01-29T19:50:36.133Z",
+    "lastRunVersion": "2026.1.24-3",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "logging": {
+    "redactSensitive": "tools",
+    "redactPatterns": [
+      "\\b\\d{6,12}:[A-Za-z0-9_-]{30,}\\b",
+      "\\bsk-[A-Za-z0-9_-]{20,}\\b",
+      "\\bsk-svcacct-[A-Za-z0-9_-]{20,}\\b",
+      "\\bMTQ[0-9A-Za-z_.-]{40,}\\b",
+      "\\bAIza[0-9A-Za-z_-]{30,}\\b"
+    ]
+  },
+  "auth": {
+    "profiles": {
+      "openai-codex:default": {
+        "provider": "openai-codex",
+        "mode": "oauth"
+      },
+      "google-gemini-cli:<REDACTED_EMAIL>": {
+        "provider": "google-gemini-cli",
+        "mode": "oauth"
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "openrouter": {
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "apiKey": "${OPENROUTER_API_KEY}",
+        "models": [
+          {
+            "id": "deepseek/deepseek-v3.2",
+            "name": "DeepSeek V3.2"
+          },
+          {
+            "id": "moonshotai/kimi-k2-0905",
+            "name": "Kimi K2 0905"
+          },
+          {
+            "id": "mistralai/devstral-2512:free",
+            "name": "Devstral 2 (Free)"
+          },
+          {
+            "id": "qwen/qwen3-coder:free",
+            "name": "Qwen 3 Coder (Free)"
+          },
+          {
+            "id": "x-ai/grok-code-fast-1",
+            "name": "Grok Code Fast 1"
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openai-codex/gpt-5.2",
+        "fallbacks": [
+          "google-gemini-cli/gemini-3-pro-preview",
+          "openrouter:deepseek/deepseek-v3.2"
+        ]
+      },
+      "models": {
+        "google-gemini-cli/gemini-3-pro-preview": {},
+        "openai-codex/gpt-5.2": {},
+        "openrouter:deepseek/deepseek-v3.2": {
+          "alias": "cheap"
+        },
+        "openrouter:moonshotai/kimi-k2-0905": {
+          "alias": "kimi"
+        },
+        "openrouter:mistralai/devstral-2512:free": {
+          "alias": "devstral"
+        },
+        "openrouter:qwen/qwen3-coder:free": {
+          "alias": "qwen"
+        },
+        "openrouter:x-ai/grok-code-fast-1": {
+          "alias": "grok"
+        }
+      },
+      "workspace": "${OPENCLAW_WORKSPACE}",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "tools": {
+    "elevated": {
+      "enabled": true,
+      "allowFrom": {
+        "discord": [
+          "<YOUR_DISCORD_USER_ID>"
+        ],
+        "telegram": [
+          "<YOUR_TELEGRAM_USER_ID>"
+        ]
+      }
+    },
+    "exec": {
+      "ask": "on-miss"
+    },
+    "web": {
+      "search": {
+        "enabled": true,
+        "apiKey": "${BRAVE_API_KEY}"
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "groupPolicy": "disabled",
+      "streamMode": "partial",
+      "linkPreview": true
+    },
+    "discord": {
+      "enabled": true,
+      "configWrites": false,
+      "dm": {
+        "allowFrom": [
+          "<YOUR_DISCORD_USER_ID>"
+        ]
+      },
+      "token": "${DISCORD_TOKEN}",
+      "groupPolicy": "allowlist",
+      "historyLimit": 20,
+      "guilds": {
+        "<YOUR_GUILD_ID>": {
+          "requireMention": false,
+          "channels": {
+            "<YOUR_CHANNEL_ID>": {
+              "allow": true,
+              "requireMention": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "lan",
+    "auth": {
+      "mode": "token",
+      "token": "${GATEWAY_TOKEN}"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "bun"
+    },
+    "entries": {
+      "goplaces": {
+        "apiKey": "${GOPLACES_API_KEY}"
+      },
+      "local-places": {
+        "apiKey": "${LOCAL_PLACES_API_KEY}"
+      },
+      "nano-banana-pro": {
+        "apiKey": "${NANO_BANANA_PRO_API_KEY}",
+        "env": {
+          "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+        }
+      }
+    }
+  },
+  "plugins": {
+    "slots": {
+      "memory": "memory-lancedb"
+    },
+    "entries": {
+      "discord": {
+        "enabled": true
+      },
+      "memory-lancedb": {
+        "enabled": true,
+        "config": {
+          "embedding": {
+            "apiKey": "${OPENAI_API_KEY}",
+            "model": "text-embedding-3-small"
+          },
+          "dbPath": "${OPENCLAW_MEMORY_DB_PATH}",
+          "autoCapture": true,
+          "autoRecall": true
+        }
+      },
+      "telegram": {
+        "enabled": true
+      },
+      "google-gemini-cli-auth": {
+        "enabled": true
+      }
+    }
+  }
+}
