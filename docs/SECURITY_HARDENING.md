@@ -77,7 +77,30 @@ The config includes redaction patterns and a redaction scope. Still:
 - Do not share logs publicly.
 - Assume logs may contain sensitive content unless proven otherwise.
 
-## 4) Memory (embeddings) capture
+## 4) Host hardening (dedicated VM + non-root)
+
+This setup is safer when you assume the machine may get probed and credentials may leak.
+
+### Recommendations
+- Run in a **dedicated VM** (or container) with minimal exposed services.
+- Run OpenClaw as a **non-root** user.
+- Treat `~/.openclaw/` as sensitive (contains pairing/credentials/state).
+- Lock down file permissions:
+  - `chmod 700 ~/.openclaw`
+  - `chmod 600 ~/.openclaw/.env` (and any other secret files)
+
+### Systemd hardening (pattern)
+If you run OpenClaw as a service, use sandboxing flags where possible:
+- `User=<non-root-user>`
+- `NoNewPrivileges=true`
+- `PrivateTmp=true`
+- `ProtectSystem=strict` (or `full` if strict breaks your setup)
+- `ProtectHome=true` (or `read-only` / disable if it breaks)
+- `RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6`
+
+Exact flags depend on where you store workspace/state.
+
+## 5) Memory (embeddings) capture
 
 The `memory-lancedb` plugin can capture and store content on disk.
 
@@ -87,3 +110,20 @@ The `memory-lancedb` plugin can capture and store content on disk.
 - Consider disabling auto-capture if you don’t want passive collection.
 
 See also: `memory/README.md`.
+
+## 6) Assume keys leak: provider-side limits
+
+In practice, assume any API key you put in `.env` will eventually leak.
+
+### Recommendations
+- Use **separate keys per provider** (don’t reuse one key everywhere).
+- Apply **strict usage limits** (daily/monthly spend caps) wherever supported.
+- Prefer **project-scoped keys** instead of account-wide keys.
+- If supported, restrict by:
+  - allowed referrers / origins
+  - allowed IPs (for server-side keys)
+  - allowed models / endpoints
+- Set up alerting (email/webhook) for spend spikes.
+- Rotate keys periodically and immediately on suspicion.
+
+This won’t prevent all abuse, but it reduces blast radius and buys you time.
